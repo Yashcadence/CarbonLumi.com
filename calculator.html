@@ -1,79 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Calculator | Footprint</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
-        <link rel="stylesheet" href="CSS/style.css">
-    </head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator | Carbon Lumi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <body>
-        <a class="skip-link" href="#main">Skip to main content</a>
-        <header class="site-header band">
-            <a class="logo" href="index.html">Carbon Lumi</a>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="calculator.html" aria-current="page">Calculator</a>
-                <a href="contact.html">Contact Us</a>
-            </nav>
-        </header>
+  <header class="site-header band">
+    <a class="logo" href="index.html">Carbon Lumi</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="calculator.html" aria-current="page">Calculator</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
 
-        <main id="main">
-            <section class="band">
-                <div class="inner">
-                    <h1>Carbon footprint calculator</h1>
-                    <p class="muted">It takes about five minutes. Questions marked optional can be skipped. Your answers never leave your device.</p>
-                    <noscript>
-                        <p class="note">This calculator needs JavaScript. Please turn it on in your browser settings.</p>
-                    </noscript>
-                    <label for="country">Which country is your home country?
-                        <select id="country">
-                            <option value="">Select your country…</option>
-                        </select>
-                    </label>
-                </div>
-            </section>
+  <main id="main">
 
-            <section class="band">
-                <div class="inner">
-                    <form id="questions" hidden></form>
-                </div>
-            </section>
-            
-            <section class="band" id="results" hidden aria-live="polite" tabindex="-1">
-                <div class="inner">
-                    <p class="muted">Your estimated footprint</p>
-                    <div class="big">
-                        <span id="total"></span> 
-                        <span class="unit">tonnes CO<sub>2</sub>e per year</span>
-                    </div>
-                    <p id="comparison">
-                        <div class="charts">
-                            <div class="chart-box">
-                                <canvas id="barChart" 
-                                    role="img" 
-                                    aria-label="Bar chart comparing you with averages">
-                                </canvas>
-                            </div>
-                            <div class="chart-box">
-                                <canvas id="doughnutChart" 
-                                    role="img" 
-                                    aria-label="Doughnut chart of your emission sources">
-                                </canvas>
-                            </div>
-                        </div>
-                    </p>
-                    <p id="tip" class="note" hidden></p>
-                </div>
-            </section>
-        </main>
+    <section class="band">
+      <div class="inner">
+        <h1>Carbon footprint calculator</h1>
+        <p class="muted">It takes about five minutes. Questions marked optional can be skipped. Your answers never leave your device.</p>
+        <noscript><p class="note">This calculator needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+        <label for="country">Which country is your home country?
+          <select id="country">
+            <option value="">Select your country…</option>
+          </select>
+        </label>
+      </div>
+    </section>
 
-        <footer class="site-footer band">&copy; 2026 Footprint. Results are estimates, not exact measurements.</footer>
+    <section class="band">
+      <div class="inner">
+        <form id="questions" hidden></form>
+      </div>
+    </section>
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-        <script src="js/data.js"></script>
-        <script src="js/app.js"></script>
-    </body>
+    <section class="band" id="results" hidden aria-live="polite" tabindex="-1">
+      <div class="inner">
+        <p class="muted">Your estimated footprint</p>
+        <div class="big">
+          <span id="total"></span>
+          <span class="unit">tonnes CO<sub>2</sub>e per year</span>
+        </div>
+        <p id="comparison"></p>
+        <div class="charts">
+          <div class="chart-box"><canvas id="barChart" role="img" aria-label="Bar chart comparing you with averages"></canvas></div>
+          <div class="chart-box"><canvas id="doughnutChart" role="img" aria-label="Doughnut chart of your emission sources"></canvas></div>
+        </div>
+        <p id="tip" class="note" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer band">&copy; 2026 Carbon Lumi. Results are estimates, not exact measurements.</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>

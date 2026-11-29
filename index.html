@@ -1,122 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Home | Carbon Lumi</title>
-        <link rel="preconnect" href="https://font.googleapis.com">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
-        <link rel="stylesheet" href="CSS/style.css">
-    </head>
-    <body>
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-            <symbol id="fp" viewBox="0 0 32 50">
-                <ellipse cx="16" cy="21" rx="9" ry="13"/>
-                <circle cx="7.5" cy="4.5" r="2.7"/>
-                <circle cx="13.5" cy="2.6" r="2.5"/>
-                <circle cx="19.5" cy="2.8" r="2.5"/>
-                <circle cx="25" cy="5" r="2.3"/>
-                <ellipse cx="16" cy="43" rx="6.5" ry="5.5"/>
-            </symbol>
-            <symbol id="leaf" viewBox="0 0 40 60">
-                <path d="M20 0C42 16 42 46 20 60C-2 46 -2 16 20 0Z" fill="currentColor"/>
-                <path d="M20 8V56" stroke="#0d2419" stroke-opacity=".35" stroke-width="2" fill="none"/>
-            </symbol>
-            <defs>
-                <clipPath id="squircle" clipPathUnits="objectBoundingBox">
-                    <path d="M0.5,0 C0.89,0 1,0.11 1,0.5 C1,0.89 0.89,1 0.5,1 C0.11,1 0,0.89 0,0.5 C0,0.11 0.11,0 0.5,0 Z"/>
-                </clipPath>
-            </defs>
-        </svg>
-        <header class="site-header band">
-            <a class="logo" href="index.html">Carbon Lumi</a>
-            <nav>
-                <a href="index.html" aria-current="page">Home</a>
-                <a href="calculator.html">Calculator</a>
-                <a href="contact.html">Contact Us</a>
-            </nav>
-        </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Carbon Lumi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-        <main>
-            <section class="band hero">
-                <div class="leaves" aria-hidden="true">
-                    <svg class="leaf" viewBox="0 0 40 60" style="left:6%;top:12%;width:70px;--r:-30deg;color:#2fa36b;animation-delay:-1s">
-                        <use href="#leaf"/>
-                    </svg>
-                    <svg class="leaf" viewBox="0 0 40 60" style="left:38%;top:70%;width:50px;--r:40deg;color:#3fbf80;animation-delay:-3s">
-                        <use href="#leaf"/>
-                    </svg>
-                    <svg class="leaf" viewBox="0 0 40 60" style="left:62%;top:6%;width:85px;--r:20deg;color:#1f7a52;animation-delay:-2s">
-                        <use href="#leaf"/>
-                    </svg>
-                    <svg class="leaf" viewBox="0 0 40 60" style="left:90%;top:48%;width:60px;--r:-55deg;color:#5fd09b;animation-delay:-4s">
-                        <use href="#leaf"/>
-                    </svg>
-                    <svg class="leaf" viewBox="0 0 40 60" style="left:15%;top:78%;width:90px;--r:65deg;color:#2fa36b;animation-delay:-5s">
-                        <use href="#leaf"/>
-                    </svg>
-                    <svg class="leaf" viewBox="0 0 40 60" style="left:76%;top:82%;width:45px;--r:-15deg;color:#3fbf80;animation-delay:-1.5s">
-                        <use href="#leaf"/>
-                    </svg>
-                </div>
+  <header class="site-header band">
+    <a class="logo" href="index.html">Carbon Lumi</a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
 
-                <div class="inner hero-grid">
-                    <div class="hero-text">
-                        <p class="eyebrow">Carbon footprint Calculator</p>
-                        <h1>How big is <span class="h1">your footprint?</span></h1>
-                        <p class="muted">Answer a few questions about food, travel, home and shopping.
-                        See how your yearly emissions compare with your country, your continent and the world.</p>
-                        <p>
-                            <a class="cta" href="calculator.html">
-                                <svg class="cta-icon" viewBox="0 0 32 50" aria-hidden="true">
-                                    <use href="#fp"/>
-                                </svg>
-                                <span>Caculate my footprint</span>
-                                <span class="cta-arrow" aria-hidden="true">&rarr;</span>
-                            </a>
-                        </p>
-                        <p class="muted small">Takes about 5 minutes &middot; Nothing you enter is saved</p>
-                    </div>
+  <!-- Shapes used further down: a footprint (button icon), a leaf, and the squircle outline for the planet picture -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="fp" viewBox="0 0 32 50"><ellipse cx="16" cy="21" rx="9" ry="13"/><circle cx="7.5" cy="4.5" r="2.7"/><circle cx="13.5" cy="2.6" r="2.5"/><circle cx="19.5" cy="2.8" r="2.5"/><circle cx="25" cy="5" r="2.3"/><ellipse cx="16" cy="43" rx="6.5" ry="5.5"/></symbol>
+    <symbol id="leaf" viewBox="0 0 40 60"><path d="M20 0C42 16 42 46 20 60C-2 46 -2 16 20 0Z" fill="currentColor"/><path d="M20 8V56" stroke="#0d2419" stroke-opacity=".35" stroke-width="2" fill="none"/></symbol>
+    <defs><clipPath id="squircle" clipPathUnits="objectBoundingBox"><path d="M0.5,0 C0.89,0 1,0.11 1,0.5 C1,0.89 0.89,1 0.5,1 C0.11,1 0,0.89 0,0.5 C0,0.11 0.11,0 0.5,0 Z"/></clipPath></defs>
+  </svg>
 
-                    <div class="squircle"><img src="blob:https://mega.nz/a6077a04-38de-4bfb-8336-85b4edb6c2da" alt="Illustration of planet earth with leaves"></div>
-                </div>
-            </section>
+  <main id="main">
 
-            <section class="band" id="about">
-                <div class="inner">
-                    <h2>About Us</h2>
-                    <p>To Be Added Later</p>
-                </div>
-            </section>
+    <!-- Hero: leaves in the background, text on the left, planet on the right -->
+    <section class="band hero">
+      <div class="leaves" aria-hidden="true">
+      <svg class="leaf" viewBox="0 0 40 60" style="left:3%;top:8%;width:70px;--r:-30deg;color:#2fa36b;animation-delay:-0.0s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:10%;top:66%;width:90px;--r:20deg;color:#3fbf80;animation-delay:-0.7s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:1%;top:36%;width:50px;--r:-60deg;color:#5fd09b;animation-delay:-1.4s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:26%;top:84%;width:64px;--r:40deg;color:#1f7a52;animation-delay:-2.1s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:44%;top:2%;width:60px;--r:10deg;color:#3fbf80;animation-delay:-2.8s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:48%;top:78%;width:70px;--r:-20deg;color:#2fa36b;animation-delay:-3.5s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:90%;top:6%;width:80px;--r:30deg;color:#2fa36b;animation-delay:-4.2s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:94%;top:46%;width:60px;--r:-40deg;color:#5fd09b;animation-delay:-4.9s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:86%;top:78%;width:90px;--r:-15deg;color:#3fbf80;animation-delay:-5.6s"><use href="#leaf"/></svg>
+      <svg class="leaf" viewBox="0 0 40 60" style="left:66%;top:90%;width:56px;--r:25deg;color:#1f7a52;animation-delay:-6.3s"><use href="#leaf"/></svg>
+      </div>
+      <div class="inner hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Carbon footprint calculator</p>
+          <h1>How big is <span class="hl">your footprint?</span></h1>
+          <p class="muted">Answer a few questions about food, travel, home and shopping. See how your yearly emissions compare with your country, your continent and the world.</p>
+          <p>
+        <a class="cta" href="calculator.html">
+          <svg class="cta-icon" viewBox="0 0 32 50" aria-hidden="true"><use href="#fp"/></svg>
+          <span>Calculate my footprint</span>
+          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+          </p>
+          <p class="muted small">Takes about 5 minutes &middot; Nothing you enter is saved</p>
+        </div>
+        <div class="squircle"><img src="images/hero.svg" alt="Illustration of planet earth with leaves"></div>
+      </div>
+    </section>
 
-            <section class="band" id="creator">
-                <div class="inner creator">
-                    <div class="creator-text">
-                        <p class="eyebrow">From the creator</p>
-                        <h2>A message from the creator</h2>
-                        <p>To be Updated later.</p>
-                        <p class="sign-off">- Yashwanth Chandrasekaran</p>
-                    </div>
-                    <div class="creator-photo">
-                        <div class="frame">
-                            <img src="blob:https://mega.nz/b55ee6cb-e994-4705-bd55-4a68ad161dd1" alt="Photo of the creator">
-                        </div>
-                    </div>
-                </div>
-            </section>
+    <section class="band" id="about">
+      <div class="inner">
+        <h2>About us</h2>
+        <p>To be added later.</p>
+      </div>
+    </section>
 
-            <section class="band" id="apps-coming-soon">
-                <div class="inner">
-                    <h2>Apps Coming Soon</h2>
-                    <p>Our iOS and Android apps are on the way. Track your footprint over time and get tips made for you.</p>
-                    <button class="button" disabled>App Store: Coming soon</button>
-                    <button class="button" disabled>Google Play: Coming soon</button>
-                </div>
-            </section>
-        </main>
+    <!-- Message on the left, photo on the right. Put your photo in images/creator.jpg -->
+    <section class="band" id="creator">
+      <div class="inner creator">
+        <div class="creator-text">
+          <p class="eyebrow">From the creator</p>
+          <h2>A message from the creator</h2>
+          <p>To be updated later.</p>
+          <p class="sign-off">- Yashwanth Chandrasekaran</p>
+        </div>
+        <div class="creator-photo">
+          <div class="frame">
+            <img src="images/creator.jpg" alt="Photo of the creator" onerror="this.onerror=null;this.src='images/creator-placeholder.svg'">
+          </div>
+          <p class="muted caption">Photo coming soon</p>
+        </div>
+      </div>
+    </section>
 
-        <footer class="site-footer band">
-            &copy; 2026 Footprint. Results are estimates, not exact measurements. Compared using 'Our World In Data'.
-        </footer>
-    </body>
+    <section class="band" id="apps">
+      <div class="inner">
+        <h2>Apps coming soon</h2>
+        <p>Our iOS and Android apps are on the way. Track your footprint over time and get tips made for you.</p>
+        <button class="btn" disabled>App Store: coming soon</button>
+        <button class="btn" disabled>Google Play: coming soon</button>
+      </div>
+    </section>
+
+    <section class="band closing">
+      <div class="inner">
+        <h2>Ready to find your number?</h2>
+        <p class="muted">It takes about five minutes, and nothing you enter is saved.</p>
+        <a class="cta" href="calculator.html">
+          <svg class="cta-icon" viewBox="0 0 32 50" aria-hidden="true"><use href="#fp"/></svg>
+          <span>Calculate my footprint</span>
+          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer band">&copy; 2026 Carbon Lumi. Results are estimates, not exact measurements.</footer>
+</body>
 </html>
