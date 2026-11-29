@@ -1,33 +1,50 @@
-# CarbonLumi.com
-
-#### Understanding your environmental impact is the first step toward building a cleaner, more sustainable future. Our website provides an intuitive, accessible, and scientifically backed carbon footprint calculator designed to help individuals, families, and small businesses measure their daily greenhouse gas emissions. Whether you are curious about the impact of your daily commute, home energy consumption, dietary choices, or travel habits, our platform translates complex environmental data into clear, easy-to-understand insights that anyone can act upon immediately.
-#### Using the calculator takes just a few minutes and requires no technical expertise. By answering a series of straightforward questions about your lifestyle, housing, transportation, and shopping habits, you receive a personalized breakdown of your annual carbon output. Rather than relying on vague estimates, our tool uses verified regional emission factors and up-to-date climate research to ensure your results are as accurate and relevant as possible. Interactive charts and visual comparisons allow you to see exactly which areas of your life contribute the most to your overall footprint, benchmarking your numbers against local and global averages.
-#### However, measurement is only the beginning of the journey. Once your footprint is calculated, our platform offers tailored, actionable recommendations to help you reduce your emissions without disrupting your daily routine. From simple adjustments like switching to energy-efficient appliances, insulating your home, and reducing food waste, to larger steps like transitioning to renewable energy providers or adopting low-carbon transit, every suggestion comes with an estimate of how much carbon and money you can save over time. Users can also create a free account to set personal reduction goals, track their progress over months and years, and explore vetted carbon offset projects that support reforestation, clean energy, and conservation efforts worldwide.
-#### Designed with simplicity, privacy, and transparency in mind, our website empowers you to make informed, everyday decisions that genuinely benefit the planet. Start calculating today to turn climate awareness into meaningful, measurable action.
-#### Built with plain HTML, CSS and Java Script. 
-
 # Carbon Footprint Calculator
 
-A website that estimates a person's yearly carbon footprint and campares it with country, continent and world averages.
+A website that estimates a person's yearly carbon footprint and compares it with their country, their continent and the world.
 
-Live demo: coming soon
+Live demo: coming soon.
 
-## Status
-
-In Development
+![Home page](docs/home.png)
 
 ## Features
 
-- Home page with about us and creator message.
-- Calculator with food, travel, home and shopping questions.
-    - Charts comparing you with the world.
-- Contact Form.
+- Home page with about us, a message from the creator and apps coming soon
+- Calculator with food, travel, home and shopping questions (optional ones can be skipped)
+- Heating or cooling question that depends on the home country
+- Results in tonnes of CO2e per year, with a bar chart and a breakdown chart
+- Contact form that emails the message to the site owner
 
-## Calculator
+![Calculator](docs/calculator.png)
+![Results](docs/results.png)
 
-The calculator page asks about food, travel, home and shopping. Emission factors are simple
-approximations and are listed at the top of `js/app.js`; country averages are in `js/data.js`.
+## How the estimate works
 
-## RoadMap
+Each answer is turned into kilograms of CO2e using simple emission factors listed at the top of `js/app.js`. Skipped questions add nothing. The result is shown in tonnes per year. Nothing you enter is stored.
 
-- Charts comparing you with the world (done).
+## About the numbers
+
+The averages in `js/data.js` come from Our World in Data and the Global Carbon Project and were reviewed on the date written at the top of that file. Published per-person figures are usually CO2 only, while this calculator also reflects other greenhouse gases through its food and goods factors, so the comparison is a guide, not an exact match. Emission factors and exchange rates are approximate.
+
+## Run it locally
+
+Open `index.html` in a browser. No build step is needed. Chart.js and the page font load from the internet.
+
+## Run the tests
+
+```
+node --test tests/calculate.test.js tests/data.test.js
+```
+Needs Node 18 or newer. A GitHub Actions workflow runs the same tests, a JavaScript syntax check and a missing-file check on every push.
+
+
+## Project structure
+
+```
+index.html, calculator.html, contact.html   the three pages
+css/style.css                               all styling
+js/data.js                                  country data and averages
+js/app.js                                   questions, calculation and charts
+js/contact.js                               contact form
+tests/                                      unit tests
+images/, docs/                              pictures and screenshots
+```
