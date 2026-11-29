@@ -12,7 +12,7 @@ Live demo: coming soon.
 - Calculator with food, travel, home and shopping questions (optional ones can be skipped)
 - Heating or cooling question that depends on the home country
 - Results in tonnes of CO2e per year, with a bar chart and a breakdown chart
-- Contact form that emails the message to the site owner
+- Contact page with our email address
 
 ![Calculator](docs/calculator.png)
 ![Results](docs/results.png)
@@ -36,6 +36,9 @@ node --test tests/calculate.test.js tests/data.test.js
 ```
 Needs Node 18 or newer. A GitHub Actions workflow runs the same tests, a JavaScript syntax check and a missing-file check on every push.
 
+## Contact
+
+Visitors email us directly. Set the address in `contact.html` (it appears in two places). A contact form is planned for version 2.
 
 ## Project structure
 
@@ -48,3 +51,9 @@ js/contact.js                               contact form
 tests/                                      unit tests
 images/, docs/                              pictures and screenshots
 ```
+
+## Version 2 (planned for January 2027)
+
+- Footprint walking animation on the home page
+- New page background
+- Contact form
