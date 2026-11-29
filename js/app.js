@@ -1,13 +1,15 @@
 const countrySelect = document.getElementById("country");
 const questionsForm = document.getElementById("questions");
+const resultsSection = document.getElementById("results");
 
-const sortedCountries = COUNTRIES.slice().sort(function (a, b) {
+let barChart = null;
+let doughnutChart = null;
+
+COUNTRIES.slice().sort(function (a, b) {
   return a.name.localeCompare(b.name);
-});
-sortedCountries.forEach(function (country) {
+}).forEach(function (country) {
   countrySelect.add(new Option(country.name, country.name));
 });
-
 
 const DIET_KG = {
   meat_every_meal: 3300,
@@ -25,53 +27,6 @@ const WASTE_EFFECT = 0.5;
 
 const KG_PER_USD_EATING_OUT = 0.6;
 
-const HOUSE_KG = {
-  detached: 4500,
-  semi: 3600,
-  terraced: 3000,
-  apartment: 2200,
-  other: 2500
-};
-
-const EXTRA_KG_PER_BEDROOM_ABOVE_2 = 300;
-
-const MIN_HOUSEHOLD_KG = 500;
-
-const HEATING_COOLING_FACTOR = {
-  gas: 1,
-  oil: 1.15,
-  electric: 1.2,
-  heat_pump: 0.4,
-  wood: 0.7,
-  district: 0.8,
-  none: 0.7,
-  ac_most_rooms: 1.3,
-  ac_some_rooms: 1.15,
-  fans_only: 1,
-  natural: 0.9
-};
-
-const STANDBY_FACTOR = {
-  always: 0.92,
-  sometimes: 0.96,
-  rarely: 1
-};
-
-const KG_PER_ITEM = {
-  tv: 350,
-  largeAppliance: 600,
-  phone: 70,
-  gadget: 200
-};
-
-const KG_PER_USD = {
-  clothes: 0.5,
-  pets: 0.3,
-  health: 0.2,
-  mobileContract: 0.1,
-  hobbies: 0.3
-};
-
 const KG_PER_KM = {
   car_petrol:   0.17,
   car_diesel:   0.16,
@@ -88,12 +43,34 @@ const KG_PER_HOUR_BUS   = 4.0;
 const KG_PER_FLIGHT_HOME_COUNTRY = 400;
 const KG_PER_FLIGHT_ABROAD       = 1600;
 
+const HOUSE_KG = { detached: 4500, semi: 3600, terraced: 3000, apartment: 2200, other: 1800 };
+const EXTRA_KG_PER_BEDROOM_ABOVE_2 = 300;
+const MIN_HOUSEHOLD_KG = 500;
+
+const HEATING_COOLING_FACTOR = {
+  gas: 1, oil: 1.25, electric: 0.9, heat_pump: 0.4, wood: 0.5, district: 0.8, none: 0.2,
+  ac_most_rooms: 1.2, ac_some_rooms: 0.8, fans_only: 0.4, natural: 0.2
+};
+
+const STANDBY_FACTOR = { always: 0.92, sometimes: 1, rarely: 1.08 };
+
+const KG_PER_ITEM = { tv: 350, largeAppliance: 500, phone: 70, gadget: 300 };
+
+const KG_PER_USD = { clothes: 0.5, pets: 0.35, health: 0.25, mobileContract: 0.1, hobbies: 0.3 };
 
 function buildQuestions(country) {
-  const money = "(" + country.currency + ")";  
+  const money = "(" + country.currency + ")";
 
-  let heatingOptions;
-  let heatingLabel;
+  let heatingLabel = "How do you heat your home?";
+  let heatingOptions = [
+    ["gas",       "Gas"],
+    ["oil",       "Oil"],
+    ["electric",  "Electric heaters"],
+    ["heat_pump", "Heat pump"],
+    ["wood",      "Wood or biomass"],
+    ["district",  "District heating"],
+    ["none",      "No heating"]
+  ];
   if (country.climate === "hot") {
     heatingLabel = "How do you cool your home?";
     heatingOptions = [
@@ -101,17 +78,6 @@ function buildQuestions(country) {
       ["ac_some_rooms", "Air conditioning in one or two rooms"],
       ["fans_only",     "Fans only"],
       ["natural",       "Natural ventilation only"]
-    ];
-  } else {
-    heatingLabel = "How do you heat your home?";
-    heatingOptions = [
-      ["gas",       "Gas"],
-      ["oil",       "Oil"],
-      ["electric",  "Electric heaters"],
-      ["heat_pump", "Heat pump"],
-      ["wood",      "Wood or biomass"],
-      ["district",  "District heating"],
-      ["none",      "No heating"]
     ];
   }
 
@@ -140,7 +106,6 @@ function buildQuestions(country) {
           options: [["never", "Never"], ["sometimes", "Sometimes"], ["often", "Often"], ["always", "Always"]] }
       ]
     },
-
     {
       title: "Home",
       icon: "home",
@@ -166,7 +131,6 @@ function buildQuestions(country) {
           options: [["always", "Yes, always"], ["sometimes", "Sometimes"], ["rarely", "Rarely"]] }
       ]
     },
-
     {
       title: "Things you buy",
       icon: "shop",
@@ -191,7 +155,6 @@ function buildQuestions(country) {
           label: "How much do you spend on hobbies in a month? " + money }
       ]
     },
-
     {
       title: "Travel",
       icon: "transport",
@@ -222,7 +185,6 @@ function buildQuestions(country) {
     }
   ];
 }
-
 
 function buildQuestionHtml(question) {
   let field;
@@ -257,8 +219,8 @@ function showQuestions(country) {
     });
     html += "</fieldset>";
   });
-  html += '<button class="btn" type="submit">Calculate my footprint</button>';
   html += '<div id="formErrors" class="error" role="alert" hidden></div>';
+  html += '<button class="btn" type="submit">Calculate my footprint</button>';
 
   questionsForm.innerHTML = html;
   questionsForm.hidden = false;
@@ -285,35 +247,6 @@ function validateAnswers(answers) {
   }
   return problems;
 }
-
-countrySelect.addEventListener("change", function () {
-  resultsSection.hidden = true;
-  const country = findCountry(countrySelect.value);
-  if (country) {
-    showQuestions(country);
-  } else {
-    questionsForm.hidden = true;
-  }
-});
-
-questionsForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const country = findCountry(countrySelect.value);
-  const answers = Object.fromEntries(new FormData(questionsForm));
-
-  const errorBox = document.getElementById("formErrors");
-  const problems = validateAnswers(answers);
-  if (problems.length > 0) {
-    errorBox.innerHTML = "<strong>Please check your answers:</strong><ul><li>" +
-                         problems.join("</li><li>") + "</li></ul>";
-    errorBox.hidden = false;
-    errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-  errorBox.hidden = true;
-  showResults(calculateFootprint(answers, country), country);
-}
-);
 
 function foodKg(answers, num, usd) {
   let food = DIET_KG[answers.diet] || 0;
@@ -377,8 +310,8 @@ function calculateFootprint(answers, country) {
   const home = homeKg(answers, num);
   const goods = goodsKg(num, usd);
 
-  function tonnes(kilograms) { 
-    return Math.round(kilograms / 10) / 100; 
+  function tonnes(kilograms) {
+    return Math.round(kilograms / 10) / 100;
   }
   return {
     "Food": tonnes(food),
@@ -388,12 +321,20 @@ function calculateFootprint(answers, country) {
   };
 }
 
-const resultsSection = document.getElementById("results");
-
 function describeDifference(yourTotal, average, placeName) {
   const percent = Math.round((yourTotal / average - 1) * 100);
   const direction = percent >= 0 ? "above" : "below";
   return Math.abs(percent) + "% " + direction + " the " + placeName + " average (" + average + " t)";
+}
+
+function biggestSourceTip(parts) {
+  let biggest = "Food";
+  for (const group in parts) {
+    if (parts[group] > parts[biggest]) {
+      biggest = group;
+    }
+  }
+  return "Your biggest source is " + biggest + " (" + parts[biggest] + " t). That is the best place to start cutting.";
 }
 
 function showResults(parts, country) {
@@ -409,37 +350,26 @@ function showResults(parts, country) {
   const tip = document.getElementById("tip");
   tip.textContent = biggestSourceTip(parts);
   tip.hidden = false;
-  
+
+
   resultsSection.hidden = false;
   drawBarChart(yourTotal, country, continentAverage);
   drawDoughnutChart(parts);
+
   document.getElementById("barChart").setAttribute("aria-label",
-  "Bar chart in tonnes of CO2e per person per year. You: " + yourTotal + ". " +
-  country.name + ": " + country.average + ". " +
-  country.continent + ": " + continentAverage + ". World: " + WORLD_AVERAGE + ".");
+    "Bar chart in tonnes of CO2e per person per year. You: " + yourTotal + ". " +
+    country.name + ": " + country.average + ". " +
+    country.continent + ": " + continentAverage + ". World: " + WORLD_AVERAGE + ".");
   document.getElementById("doughnutChart").setAttribute("aria-label",
-  "Doughnut chart of your emissions in tonnes. " +
-  Object.keys(parts).map(function (name) { return name + ": " + parts[name]; }).join(". ") + ".");
+    "Doughnut chart of your emissions in tonnes. " +
+    Object.keys(parts).map(function (name) { return name + ": " + parts[name]; }).join(". ") + ".");
+
   resultsSection.scrollIntoView({ behavior: "smooth" });
   resultsSection.focus({ preventScroll: true });
 }
 
-function biggestSourceTip(parts) {
-  let biggest = "Food";
-  for (const group in parts) {
-    if (parts[group] > parts[biggest]) {
-      biggest = group;
-    }
-  }
-  return "Your biggest source is " + biggest + " (" + parts[biggest] + " t). That is the best place to start cutting.";
-}
-
-
 Chart.defaults.color = "#eaf3ee";
 Chart.defaults.borderColor = "rgba(234,243,238,0.15)";
-
-let barChart = null;
-let doughnutChart = null;
 
 function drawBarChart(yourTotal, country, continentAverage) {
   if (barChart) { barChart.destroy(); }
@@ -463,7 +393,6 @@ function drawBarChart(yourTotal, country, continentAverage) {
   });
 }
 
-
 function drawDoughnutChart(parts) {
   if (doughnutChart) { doughnutChart.destroy(); }
   doughnutChart = new Chart(document.getElementById("doughnutChart"), {
@@ -482,3 +411,31 @@ function drawDoughnutChart(parts) {
     }
   });
 }
+
+countrySelect.addEventListener("change", function () {
+  resultsSection.hidden = true;
+  const country = findCountry(countrySelect.value);
+  if (country) {
+    showQuestions(country);
+  } else {
+    questionsForm.hidden = true;
+  }
+});
+
+questionsForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const country = findCountry(countrySelect.value);
+  const answers = Object.fromEntries(new FormData(questionsForm));
+
+  const errorBox = document.getElementById("formErrors");
+  const problems = validateAnswers(answers);
+  if (problems.length > 0) {
+    errorBox.innerHTML = "<strong>Please check your answers:</strong><ul><li>" +
+                         problems.join("</li><li>") + "</li></ul>";
+    errorBox.hidden = false;
+    errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  errorBox.hidden = true;
+  showResults(calculateFootprint(answers, country), country);
+});
