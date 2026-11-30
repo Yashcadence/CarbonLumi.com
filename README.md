@@ -15,7 +15,6 @@ Live demo: https://github.com/Yashcadence/CarbonLumi.com
 - Contact page with our email address
 
 ![Calculator](docs/calculator.png)
-![Results](docs/results.png)
 
 ## How the estimate works
 
@@ -39,6 +38,8 @@ Needs Node 18 or newer. A GitHub Actions workflow runs the same tests, a JavaScr
 ## Contact
 
 Visitors email us directly. Set the address in `contact.html` (it appears in two places). A contact form is planned for version 2.
+
+![Results](docs/results.png)
 
 ## Project structure
 
