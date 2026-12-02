@@ -53,8 +53,22 @@ tests/                                      unit tests
 images/, docs/                              pictures and screenshots
 ```
 
-## Version 2 (planned for January 2027)
+## Version 2.0.0 (planned for January 2027)
 
 - Footprint walking animation on the home page
 - New page background
 - Contact form
+
+## Version 1.0.0 for Apple and Android (planned for March 2027)
+
+- Includes all features and updates in Version 2.0.0 - Web.
+- User Sign Up and Log In for footprint monitering.
+- Regular notifications to keep footprint updated.
+- Limited AI agent usage for tailored recommendations.
+- In app donation function to keep the app free for every.
+
+## Version 3 (planned for May 2027)
+
+- Dedicated interface for firms and organizations to calculate footprint and regularly monitored by AI for a small annual fee (free in most cases).
+- Individual users sign up and log in setup.
+- Limited Monthly AI agent usage for user specific responce.
