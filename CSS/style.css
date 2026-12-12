@@ -167,6 +167,12 @@ label[for="country"] { font-size: 1.15rem; }
 .email-label { display: block; color: var(--mut); font-size: .9rem; }
 .email-address { display: block; color: var(--pri); font: 800 clamp(1.3rem, 4vw, 2rem) "Bricolage Grotesque", sans-serif; word-break: break-all; }
 
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+#contactForm { display: grid; gap: 1.2rem; }
+#contactForm textarea { min-height: 160px; resize: vertical; }
+@media (max-width: 760px) { 
+    .contact-grid { grid-template-columns: 1fr; } 
+}
 
 @media (max-width: 760px) {
     .hero-grid, .creator, .charts { grid-template-columns: 1fr; }
