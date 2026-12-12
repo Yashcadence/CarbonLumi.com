@@ -1,4 +1,4 @@
-const RECEIVER_EMAIL = "yashwanthc2k10@gmail.com";
+const RECEIVER_EMAIL = "admin.carbonlumi@gmail.com";
 
 document.getElementById("contactForm").addEventListener("submit", async function (event) {
   event.preventDefault();
