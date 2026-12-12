@@ -96,7 +96,7 @@ p { max-width: 65ch; }
     50%      { transform: rotate(calc(var(--r) + 7deg)); }
 }
 .trail { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; }
-.trail svg { position: absolute; width: 28px; height: 44px; fill: var(--pri); opacity: 0; animation: steps 6s infinite; }
+.trail svg { position: absolute; width: 28px; height: 44px; fill: var(--pri); opacity: 0; animation: step 6s infinite; }
 @keyframes step {
     0%        { opacity: 0; }
     10%, 60%  { opacity: .6; }
