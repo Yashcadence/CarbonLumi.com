@@ -4,8 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Carbon Lumi</title>
-  <meta name="description" content="Email the Carbon Lumi team with a question or an idea.">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
   <link rel="stylesheet" href="CSS/style.css">
@@ -24,20 +22,37 @@
 
   <main id="main">
     <section class="band">
-      <div class="inner">
-        <h1>Contact us</h1>
-        <p class="muted">Questions, ideas or feedback? Send us an email and we will reply as soon as we can.</p>
+      <div class="inner contact-grid">
 
-        <a class="email-card" href="mailto:admin.carbonlumi@gmail.com?subject=Hello%20Carbon%20Lumi">
-          <span class="email-label">Email us at</span>
-          <span class="email-address">admin.carbonlumi@gmail.com</span>
-        </a>
+        <div>
+          <h1>Contact us</h1>
+          <p class="muted">Questions, ideas or feedback? Use the form, or send us an email and we will reply as soon as we can.</p>
 
-        <p class="muted small">If your email app does not open, copy the address above. A contact form is coming soon.</p>
+          <a class="email-card" href="mailto:mymailhere@provider.com?subject=Hello%20Carbon%20Lumi">
+            <span class="email-label">Email us at</span>
+            <span class="email-address">mymailhere@provider.com</span>
+          </a>
+        </div>
+
+        <form id="contactForm">
+          <label for="name">Your name
+            <input id="name" required maxlength="100">
+          </label>
+          <label for="email">Your email
+            <input id="email" type="email" required maxlength="200">
+          </label>
+          <label for="message">Message
+            <textarea id="message" rows="6" required maxlength="3000"></textarea>
+          </label>
+          <p><button class="btn" type="submit">Send message</button></p>
+          <p id="status" class="note" role="status" hidden></p>
+        </form>
+
       </div>
     </section>
   </main>
 
   <footer class="site-footer band">&copy; 2026 Carbon Lumi. Results are estimates, not exact measurements.</footer>
+  <script src="js/contact.js"></script>
 </body>
 </html>
