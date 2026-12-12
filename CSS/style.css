@@ -178,6 +178,12 @@ label[for="country"] { font-size: 1.15rem; }
     .leaf { animation: none; transform: rotate(var(--r)); }
 }
 
+@media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-text, .squircle { grid-column: 1; }
+    .squircle { max-width: 460px; }
+    .cta { white-space: nowrap; }
+}
 
 @media print {
     body, .band { background: #fff; color: #000; }
