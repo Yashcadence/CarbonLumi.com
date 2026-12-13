@@ -115,3 +115,43 @@ test("validate: half a person is rejected", function () {
   assert.equal(problems.length, 1);
   assert.match(problems[0], /whole number/);
 });
+
+test("advanced: a lot of dairy adds 0.8 tonnes", function () {
+  assert.equal(calc({ diet: "vegetarian", dairy: "lots" }).Food, 2.2);
+});
+
+test("advanced: a large car uses 30 percent more, a small car 15 percent less", function () {
+  assert.equal(calc({ mode: "car_petrol", carSize: "large" }).Travel, 2.3);
+  assert.equal(calc({ mode: "car_petrol", carSize: "small" }).Travel, 1.5);
+});
+
+test("advanced: sharing the car splits its emissions", function () {
+  assert.equal(calc({ mode: "car_petrol", carOccupancy: "2" }).Travel, 0.88);
+  assert.equal(calc({ mode: "car_petrol", carOccupancy: "4" }).Travel, 0.44);
+});
+
+test("advanced: people in the car do not change train, bus or flights", function () {
+  assert.equal(calc({ mode: "train", trainHours: "5", carOccupancy: "4" }).Travel, 0.55);
+  assert.equal(calc({ mode: "walk_cycle", busHours: "2", carOccupancy: "4" }).Travel, 0.42);
+  assert.equal(calc({ mode: "walk_cycle", flightsHome: "2", carOccupancy: "4" }).Travel, 0.8);
+});
+
+test("advanced: business class flights count 2.9 times as much", function () {
+  assert.equal(calc({ mode: "walk_cycle", flightsHome: "2", flightsAbroad: "1", flightClass: "business" }).Travel, 6.96);
+});
+
+test("advanced: insulation changes the home figure", function () {
+  const flat = { house: "apartment", bedrooms: "2", people: "1", adults: "1" };
+  assert.equal(calc(Object.assign({ insulation: "poor" }, flat)).Home, 2.53);
+  assert.equal(calc(Object.assign({ insulation: "good" }, flat)).Home, 1.87);
+});
+
+test("advanced: renewable electricity lowers the home figure", function () {
+  const flat = { house: "apartment", bedrooms: "2", people: "1", adults: "1" };
+  assert.equal(calc(Object.assign({ greenEnergy: "all" }, flat)).Home, 1.76);
+  assert.equal(calc(Object.assign({ greenEnergy: "some" }, flat)).Home, 1.98);
+});
+
+test("advanced: buying second-hand lowers the goods figure", function () {
+  assert.equal(calc({ tv: "2", phone: "1", secondHand: "some" })["Goods & services"], 0.69);
+});
