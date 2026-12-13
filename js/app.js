@@ -291,22 +291,26 @@ function foodKg(answers, num, usd) {
   food = food * (1 - (LOCAL_FOOD_SAVING[answers.local] || 0));
   food = food * (1 + (Math.min(num("wastePercent"), 100) / 100) * WASTE_EFFECT);
   food = food + usd("eatOutWeekly") * 52 * KG_PER_USD_EATING_OUT;
+  food = food + (DAIRY_KG[answers.dairy] || 0);
   return food;
 }
 
 function travelKg(answers, num) {
   let travel = 0;
+  const occupants = Math.min(Math.max(num("carOccupancy"), 1), MAX_CAR_OCCUPANTS);
   if (KG_PER_KM[answers.mode] !== undefined) {
     const kmPerWeek = (answers.carKmWeekly === "" || answers.carKmWeekly === undefined)
       ? DEFAULT_KM_PER_WEEK
       : num("carKmWeekly");
-    travel += kmPerWeek * 52 * KG_PER_KM[answers.mode];
+    const sizeFactor = factorFor(CAR_SIZE_FACTOR, answers.carSize);
+    travel += kmPerWeek * 52 * KG_PER_KM[answers.mode] * sizeFactor;
   }
   travel += num("trainHours") * 52 * KG_PER_HOUR_TRAIN;
   travel += num("busHours")   * 52 * KG_PER_HOUR_BUS;
-  travel += num("flightsHome")   * KG_PER_FLIGHT_HOME_COUNTRY;
-  travel += num("flightsAbroad") * KG_PER_FLIGHT_ABROAD;
-  return travel;
+  const flightFactor = factorFor(FLIGHT_CLASS_FACTOR, answers.flightClass);
+  travel += num("flightsHome")   * KG_PER_FLIGHT_HOME_COUNTRY * flightFactor;
+  travel += num("flightsAbroad") * KG_PER_FLIGHT_ABROAD * flightFactor;
+  return travel / occupants;
 }
 
 function homeKg(answers, num) {
@@ -320,10 +324,12 @@ function homeKg(answers, num) {
   household = Math.max(household, MIN_HOUSEHOLD_KG);
   household = household * (answers.heating in HEATING_COOLING_FACTOR ? HEATING_COOLING_FACTOR[answers.heating] : 1);
   household = household * (answers.standby in STANDBY_FACTOR ? STANDBY_FACTOR[answers.standby] : 1);
+  household = household * factorFor(INSULATION_FACTOR, answers.insulation);
+  household = household * factorFor(GREEN_ENERGY_FACTOR, answers.greenEnergy);
   return household * myShare;
 }
 
-function goodsKg(num, usd) {
+function goodsKg(answers, num, usd) {
   let goods = 0;
   for (const item in KG_PER_ITEM) {
     goods += num(item) * KG_PER_ITEM[item];
@@ -331,7 +337,7 @@ function goodsKg(num, usd) {
   for (const spend in KG_PER_USD) {
     goods += usd(spend) * 12 * KG_PER_USD[spend];
   }
-  return goods;
+  return goods * factorFor(SECOND_HAND_FACTOR, answers.secondHand);
 }
 
 function calculateFootprint(answers, country) {
@@ -346,7 +352,7 @@ function calculateFootprint(answers, country) {
   const food = foodKg(answers, num, usd);
   const travel = travelKg(answers, num);
   const home = homeKg(answers, num);
-  const goods = goodsKg(num, usd);
+  const goods = goodsKg(answers, num, usd);
 
   function tonnes(kilograms) {
     return Math.round(kilograms / 10) / 100;
