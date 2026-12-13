@@ -203,7 +203,7 @@ function buildQuestions(country) {
           ] },
         { id: "carKmWeekly", type: "number",
           label: "If you drive or ride, how many kilometres do you travel in a week? (If you skip this we assume " + DEFAULT_KM_PER_WEEK + " km.)" },
-        { id: "carsize", type: "select",
+        { id: "carSize", type: "select",
           label: "If you drive, what size is your car?",
           options: [["small", "Small"], ["medium", "Medium"], ["large", "Large or SUV"]] },
         { id: "carOccupancy", type: "number", min: 1, max: 8,
