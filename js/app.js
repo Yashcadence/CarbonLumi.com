@@ -303,14 +303,14 @@ function travelKg(answers, num) {
       ? DEFAULT_KM_PER_WEEK
       : num("carKmWeekly");
     const sizeFactor = factorFor(CAR_SIZE_FACTOR, answers.carSize);
-    travel += kmPerWeek * 52 * KG_PER_KM[answers.mode] * sizeFactor;
+    travel += kmPerWeek * 52 * KG_PER_KM[answers.mode] * sizeFactor / occupants;
   }
   travel += num("trainHours") * 52 * KG_PER_HOUR_TRAIN;
   travel += num("busHours")   * 52 * KG_PER_HOUR_BUS;
   const flightFactor = factorFor(FLIGHT_CLASS_FACTOR, answers.flightClass);
   travel += num("flightsHome")   * KG_PER_FLIGHT_HOME_COUNTRY * flightFactor;
   travel += num("flightsAbroad") * KG_PER_FLIGHT_ABROAD * flightFactor;
-  return travel / occupants;
+  return travel;
 }
 
 function homeKg(answers, num) {
