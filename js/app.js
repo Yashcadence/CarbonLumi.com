@@ -121,7 +121,10 @@ function buildQuestions(country) {
           label: "What percentage of the food on your plate gets wasted? (0 to 100)" },
         { id: "local", type: "select",
           label: "How often do you buy locally sourced food (not imported from another country)?",
-          options: [["never", "Never"], ["sometimes", "Sometimes"], ["often", "Often"], ["always", "Always"]] }
+                    options: [["never", "Never"], ["sometimes", "Sometimes"], ["often", "Often"], ["always", "Always"]] },
+        { id: "dairy", type: "select",
+          label: "How much dairy (milk, cheese, yoghurt) do you have?",
+          options: [["none", "None"], ["little", "A little, a few times a week"], ["some", "Some, most days"], ["lots", "A lot, several times a day"]] }
       ]
     },
     {
@@ -144,6 +147,12 @@ function buildQuestions(country) {
         { id: "adults", required: true, type: "number", min: 1,
           label: "How many of them are aged above 17?" },
         { id: "heating", type: "select", label: heatingLabel, options: heatingOptions },
+        { id: "insulation", type: "select",
+          label: "How well insulated is your home?",
+          options: [["poor", "Poorly (draughty, single glazing)"], ["average", "About average"], ["good", "Well (double glazing, loft and wall insulation)"]] },
+        { id: "greenEnergy", type: "select",
+          label: "Is your electricity from renewable sources?",
+          options: [["all", "Yes, all of it"], ["some", "Some of it"], ["none", "No, or I am not sure"]] },
         { id: "standby", type: "select",
           label: "Do you regularly turn off lights and avoid leaving appliances on standby?",
           options: [["always", "Yes, always"], ["sometimes", "Sometimes"], ["rarely", "Rarely"]] }
@@ -170,7 +179,10 @@ function buildQuestions(country) {
         { id: "mobileContract", type: "number",
           label: "How much do you spend on mobile contracts in a month? " + money },
         { id: "hobbies", type: "number",
-          label: "How much do you spend on hobbies in a month? " + money }
+          label: "How much do you spend on hobbies in a month? " + money },
+        { id: "secondHand", type: "select",
+          label: "How much of what you buy is second-hand?",
+          options: [["none", "None"], ["some", "Some of it"], ["most", "Most of it"]] }
       ]
     },
     {
@@ -191,6 +203,11 @@ function buildQuestions(country) {
           ] },
         { id: "carKmWeekly", type: "number",
           label: "If you drive or ride, how many kilometres do you travel in a week? (If you skip this we assume " + DEFAULT_KM_PER_WEEK + " km.)" },
+        { id: "carsize", type: "select",
+          label: "If you drive, what size is your car?",
+          options: [["small", "Small"], ["medium", "Medium"], ["large", "Large or SUV"]] },
+        { id: "carOccupancy", type: "number", min: 1, max: 8,
+          label: "On a typical trip, how many people are in your car, including you?" },
         { id: "trainHours", type: "number",
           label: "TRAIN: how many hours do you travel by train in a week?" },
         { id: "busHours", type: "number",
@@ -198,7 +215,10 @@ function buildQuestions(country) {
         { id: "flightsHome", type: "number",
           label: "How many return flights do you take each year within your home country?" },
         { id: "flightsAbroad", type: "number",
-          label: "How many return flights do you take each year outside your home country?" }
+          label: "How many return flights do you take each year outside your home country?" },
+        { id: "flightClass", type: "select",
+          label: "When you fly, which seats do you usually book?",
+          options: [["economy", "Economy"], ["premium", "Premium economy"], ["business", "Business or first"]] }
       ]
     }
   ];
