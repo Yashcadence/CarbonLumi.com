@@ -183,6 +183,11 @@ label[for="country"] { font-size: 1.15rem; }
     .cta { white-space: nowrap; }
 }
 
+@media (max-width: 600px) {
+    .leaf { opacity: .35; }
+    .leaf:nth-child(n+4) { display: none; }
+}
+
 @media print {
     body, .band { background: #fff; color: #000; }
     .site-header, .site-footer, .leaves, .skip-link { display: none; }
