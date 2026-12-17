@@ -53,7 +53,7 @@ p { max-width: 65ch; }
 
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; padding: 1rem 5vw; border-bottom: 1px solid var(--line); }
 .logo { font: 800 1.4rem "Bricolage Grotesque", sans-serif; color: var(--pri); text-decoration: none; }
-.site-header nav a { margin-right: 1.2rem; padding: .3rem 0; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
+.site-header nav a { margin-right: 1.2rem; padding: .7rem 0; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
 .site-header nav a:hover, .site-header nav a[aria-current] { border-color: var(--pri); }
 .site-footer { text-align: center; color: var(--mut); border-top: 1px solid var(--line); padding: 2rem 5vw; }
 .site-footer p { margin: .2rem auto; }
@@ -189,6 +189,27 @@ label[for="country"] { font-size: 1.15rem; }
     .trail svg { animation: none; opacity: .3; }
 }
 
+@media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-text, .squircle { grid-column: 1; }
+    .squircle { max-width: 460px; }
+    .cta { white-space: nowrap; }
+}
+
+@media (max-width: 600px) {
+    .leaf { opacity: .35; }
+    .leaf:nth-child(n+4) { display: none; }
+}
+
+@media (max-width: 700px) {
+    .box { border-radius: 28px; }
+    .creator { grid-template-columns: 1fr; }
+    .creator-text, .creator-photo { grid-column: 1; }
+    .creator-photo { max-width: 240px; margin: 0 auto; }
+}
+@media (max-width: 400px) {
+    .cta { gap: .6rem; padding: .9rem 1.2rem .9rem 1rem; font-size: 1rem; }
+}
 
 @media print {
     body, .band { background: #fff; color: #000; }
