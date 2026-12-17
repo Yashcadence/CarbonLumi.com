@@ -97,6 +97,7 @@ p { max-width: 65ch; }
 }
 
 .box { padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: 36px; corner-shape: squircle; }
+.divider { height: 2px; margin: 0; border: 0; background: linear-gradient(90deg, transparent, var(--pri), transparent); opacity: .6; }
 .creator { display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: center; }
 .creator-text { grid-column: 1; }
 .creator-photo { grid-column: 2; }
