@@ -24,16 +24,31 @@
 
   <main id="main">
     <section class="band">
-      <div class="inner">
-        <h1>Contact us</h1>
-        <p class="muted">Questions, ideas or feedback? Send us an email and we will reply as soon as we can.</p>
+      <div class="inner contact-grid">
+        <div>
+          <h1>Contact us</h1>
+          <p class="muted">Questions, ideas or feedback? Use the form, or send us an email and we will reply as soon as we can.</p>
 
-        <a class="email-card" href="mailto:admin.carbonlumi@gmail.com?subject=Hello%20Carbon%20Lumi">
-          <span class="email-label">Email us at</span>
-          <span class="email-address">admin.carbonlumi@gmail.com</span>
-        </a>
+          <a class="email-card" href="mailto:admin.carbonlumi@gmail.com?subject=Hello%20Carbon%20Lumi">
+            <span class="email-label">Email us at</span>
+            <span class="email-address">admin.carbonlumi@gmail.com</span>
+          </a>
+        </div>
 
-        <p class="muted small">If your email app does not open, copy the address above. A contact form is coming soon.</p>
+        <form id="contactForm">
+          <label for="name">Your name
+            <input id="name" required maxlength="100">
+          </label>
+          <label for="email">Your email
+            <input id="email" type="email" required maxlength="200">
+          </label>
+          <label for="message">Message
+            <textarea id="message" rows="6" required maxlength="3000"></textarea>
+          </label>
+          <p><button class="btn" type="submit">Send message</button></p>
+          <p id="status" class="note" role="status" hidden></p>
+        </form>
+
       </div>
     </section>
   </main>
@@ -42,5 +57,6 @@
     <p class="version">Version 1.1.0</p>
     <p>&copy; 2026 Carbon Lumi. Results are estimates, not exact measurements.</p>
   </footer>
+  <script src="js/contact.js"></script>
 </body>
 </html>
