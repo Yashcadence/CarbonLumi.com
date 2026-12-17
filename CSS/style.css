@@ -98,6 +98,14 @@ p { max-width: 65ch; }
 
 .box { padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: 36px; corner-shape: squircle; }
 .divider { height: 2px; margin: 0; border: 0; background: linear-gradient(90deg, transparent, var(--pri), transparent); opacity: .6; }
+.trail { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; }
+.trail svg { position: absolute; width: 28px; height: 44px; fill: var(--pri); opacity: 0; animation: step 6s infinite; }
+@keyframes step {
+    0%        { opacity: 0; }
+    10%, 60%  { opacity: .6; }
+    85%, 100% { opacity: 0; }
+}
+
 .creator { display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: center; }
 .creator-text { grid-column: 1; }
 .creator-photo { grid-column: 2; }
@@ -176,6 +184,7 @@ label[for="country"] { font-size: 1.15rem; }
 @media (prefers-reduced-motion: reduce) {
     .cta { animation: none; }
     .leaf { animation: none; transform: rotate(var(--r)); }
+    .trail svg { animation: none; opacity: .3; }
 }
 
 
