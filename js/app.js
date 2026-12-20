@@ -58,6 +58,24 @@ const KG_PER_ITEM = { tv: 350, largeAppliance: 500, phone: 70, gadget: 300 };
 
 const KG_PER_USD = { clothes: 0.5, pets: 0.35, health: 0.25, mobileContract: 0.1, hobbies: 0.3 };
 
+const DAIRY_KG = { none: 0, little: 200, some: 450, lots: 800 };
+
+const CAR_SIZE_FACTOR = { small: 0.85, medium: 1, large: 1.3 };
+
+const MAX_CAR_OCCUPANTS = 8;
+
+const FLIGHT_CLASS_FACTOR = { economy: 1, premium: 1.6, business: 2.9 };
+
+const INSULATION_FACTOR = { poor: 1.15, average: 1, good: 0.85 };
+
+const GREEN_ENERGY_FACTOR = { all: 0.8, some: 0.9, none: 1 };
+
+const SECOND_HAND_FACTOR = { none: 1, some: 0.9, most: 0.75 };
+
+function factorFor(table, key) {
+  return key in table ? table[key] : 1;
+}
+
 function buildQuestions(country) {
   const money = "(" + country.currency + ")";
 
@@ -103,7 +121,10 @@ function buildQuestions(country) {
           label: "What percentage of the food on your plate gets wasted? (0 to 100)" },
         { id: "local", type: "select",
           label: "How often do you buy locally sourced food (not imported from another country)?",
-          options: [["never", "Never"], ["sometimes", "Sometimes"], ["often", "Often"], ["always", "Always"]] }
+          options: [["never", "Never"], ["sometimes", "Sometimes"], ["often", "Often"], ["always", "Always"]] },
+        { id: "dairy", type: "select",
+          label: "How much dairy (milk, cheese, yoghurt) do you have?",
+          options: [["none", "None"], ["little", "A little, a few times a week"], ["some", "Some, most days"], ["lots", "A lot, several times a day"]] }
       ]
     },
     {
@@ -126,6 +147,12 @@ function buildQuestions(country) {
         { id: "adults", required: true, type: "number", min: 1,
           label: "How many of them are aged above 17?" },
         { id: "heating", type: "select", label: heatingLabel, options: heatingOptions },
+        { id: "insulation", type: "select",
+          label: "How well insulated is your home?",
+          options: [["poor", "Poorly (draughty, single glazing)"], ["average", "About average"], ["good", "Well (double glazing, loft and wall insulation)"]] },
+        { id: "greenEnergy", type: "select",
+          label: "Is your electricity from renewable sources?",
+          options: [["all", "Yes, all of it"], ["some", "Some of it"], ["none", "No, or I am not sure"]] },
         { id: "standby", type: "select",
           label: "Do you regularly turn off lights and avoid leaving appliances on standby?",
           options: [["always", "Yes, always"], ["sometimes", "Sometimes"], ["rarely", "Rarely"]] }
@@ -152,7 +179,10 @@ function buildQuestions(country) {
         { id: "mobileContract", type: "number",
           label: "How much do you spend on mobile contracts in a month? " + money },
         { id: "hobbies", type: "number",
-          label: "How much do you spend on hobbies in a month? " + money }
+          label: "How much do you spend on hobbies in a month? " + money },
+        { id: "secondHand", type: "select",
+          label: "How much of what you buy is second-hand?",
+          options: [["none", "None"], ["some", "Some of it"], ["most", "Most of it"]] }
       ]
     },
     {
@@ -173,6 +203,11 @@ function buildQuestions(country) {
           ] },
         { id: "carKmWeekly", type: "number",
           label: "If you drive or ride, how many kilometres do you travel in a week? (If you skip this we assume " + DEFAULT_KM_PER_WEEK + " km.)" },
+        { id: "carSize", type: "select",
+          label: "If you drive, what size is your car?",
+          options: [["small", "Small"], ["medium", "Medium"], ["large", "Large or SUV"]] },
+        { id: "carOccupancy", type: "number", min: 1, max: 8,
+          label: "On a typical trip, how many people are in your car, including you?" },
         { id: "trainHours", type: "number",
           label: "TRAIN: how many hours do you travel by train in a week?" },
         { id: "busHours", type: "number",
@@ -180,7 +215,10 @@ function buildQuestions(country) {
         { id: "flightsHome", type: "number",
           label: "How many return flights do you take each year within your home country?" },
         { id: "flightsAbroad", type: "number",
-          label: "How many return flights do you take each year outside your home country?" }
+          label: "How many return flights do you take each year outside your home country?" },
+        { id: "flightClass", type: "select",
+          label: "When you fly, which seats do you usually book?",
+          options: [["economy", "Economy"], ["premium", "Premium economy"], ["business", "Business or first"]] }
       ]
     }
   ];
@@ -253,6 +291,7 @@ function foodKg(answers, num, usd) {
   food = food * (1 - (LOCAL_FOOD_SAVING[answers.local] || 0));
   food = food * (1 + (Math.min(num("wastePercent"), 100) / 100) * WASTE_EFFECT);
   food = food + usd("eatOutWeekly") * 52 * KG_PER_USD_EATING_OUT;
+  food = food + (DAIRY_KG[answers.dairy] || 0);
   return food;
 }
 
@@ -262,12 +301,15 @@ function travelKg(answers, num) {
     const kmPerWeek = (answers.carKmWeekly === "" || answers.carKmWeekly === undefined)
       ? DEFAULT_KM_PER_WEEK
       : num("carKmWeekly");
-    travel += kmPerWeek * 52 * KG_PER_KM[answers.mode];
+    const sizeFactor = factorFor(CAR_SIZE_FACTOR, answers.carSize);
+    const occupants = Math.min(Math.max(num("carOccupancy"), 1), MAX_CAR_OCCUPANTS);
+    travel += kmPerWeek * 52 * KG_PER_KM[answers.mode] * sizeFactor / occupants;
   }
   travel += num("trainHours") * 52 * KG_PER_HOUR_TRAIN;
   travel += num("busHours")   * 52 * KG_PER_HOUR_BUS;
-  travel += num("flightsHome")   * KG_PER_FLIGHT_HOME_COUNTRY;
-  travel += num("flightsAbroad") * KG_PER_FLIGHT_ABROAD;
+  const flightFactor = factorFor(FLIGHT_CLASS_FACTOR, answers.flightClass);
+  travel += num("flightsHome")   * KG_PER_FLIGHT_HOME_COUNTRY * flightFactor;
+  travel += num("flightsAbroad") * KG_PER_FLIGHT_ABROAD * flightFactor;
   return travel;
 }
 
@@ -282,10 +324,12 @@ function homeKg(answers, num) {
   household = Math.max(household, MIN_HOUSEHOLD_KG);
   household = household * (answers.heating in HEATING_COOLING_FACTOR ? HEATING_COOLING_FACTOR[answers.heating] : 1);
   household = household * (answers.standby in STANDBY_FACTOR ? STANDBY_FACTOR[answers.standby] : 1);
+  household = household * factorFor(INSULATION_FACTOR, answers.insulation);
+  household = household * factorFor(GREEN_ENERGY_FACTOR, answers.greenEnergy);
   return household * myShare;
 }
 
-function goodsKg(num, usd) {
+function goodsKg(answers, num, usd) {
   let goods = 0;
   for (const item in KG_PER_ITEM) {
     goods += num(item) * KG_PER_ITEM[item];
@@ -293,7 +337,7 @@ function goodsKg(num, usd) {
   for (const spend in KG_PER_USD) {
     goods += usd(spend) * 12 * KG_PER_USD[spend];
   }
-  return goods;
+    return goods * factorFor(SECOND_HAND_FACTOR, answers.secondHand);
 }
 
 function calculateFootprint(answers, country) {
@@ -308,7 +352,7 @@ function calculateFootprint(answers, country) {
   const food = foodKg(answers, num, usd);
   const travel = travelKg(answers, num);
   const home = homeKg(answers, num);
-  const goods = goodsKg(num, usd);
+  const goods = goodsKg(answers, num, usd);
 
   function tonnes(kilograms) {
     return Math.round(kilograms / 10) / 100;
