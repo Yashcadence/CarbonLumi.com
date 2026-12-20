@@ -162,6 +162,7 @@ label[for="country"] { font-size: 1.15rem; }
 .charts { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; margin-top: 1.5rem; }
 .chart-box { position: relative; min-height: 300px; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .note { margin-top: 1rem; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.source-note { margin-top: .5rem; font-size: .9rem; color: var(--mut); }
 
 .email-card { display: inline-block; margin: 1.5rem 0 1rem; padding: 1.4rem 2.2rem; background: var(--surface); border: 1px solid var(--pri); border-radius: 28px; corner-shape: squircle; text-decoration: none; transition: transform .2s, box-shadow .2s; }
 .email-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 4px rgba(95, 208, 155, .2); }
