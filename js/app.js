@@ -58,6 +58,24 @@ const KG_PER_ITEM = { tv: 350, largeAppliance: 500, phone: 70, gadget: 300 };
 
 const KG_PER_USD = { clothes: 0.5, pets: 0.35, health: 0.25, mobileContract: 0.1, hobbies: 0.3 };
 
+const DAIRY_KG = { none: 0, little: 200, some: 450, lots: 800 };
+
+const CAR_SIZE_FACTOR = { small: 0.85, medium: 1, large: 1.3 };
+
+const MAX_CAR_OCCUPANTS = 8;
+
+const FLIGHT_CLASS_FACTOR = { economy: 1, premium: 1.6, business: 2.9 };
+
+const INSULATION_FACTOR = { poor: 1.15, average: 1, good: 0.85 };
+
+const GREEN_ENERGY_FACTOR = { all: 0.8, some: 0.9, none: 1 };
+
+const SECOND_HAND_FACTOR = { none: 1, some: 0.9, most: 0.75 };
+
+function factorFor(table, key) {
+  return key in table ? table[key] : 1;
+}
+
 function buildQuestions(country) {
   const money = "(" + country.currency + ")";
 
