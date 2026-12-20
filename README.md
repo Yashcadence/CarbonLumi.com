@@ -11,8 +11,11 @@ Live demo: https://github.com/Yashcadence/CarbonLumi.com
 - Home page with about us, a message from the creator and apps coming soon
 - Calculator with food, travel, home and shopping questions (optional ones can be skipped)
 - Heating or cooling question that depends on the home country
+- Advanced questions: dairy, car size and passengers, flight seats, home insulation, renewable electricity and second-hand shopping
+- Home page with separate boxes for About us and the creator's message, and footprints walking along the top
+- A layout that works on phones and tablets
 - Results in tonnes of CO2e per year, with a bar chart and a breakdown chart
-- Contact page with our email address
+- Contact form that emails the site owner, plus our email address on the page
 
 ![Calculator](docs/calculator.png)
 
@@ -37,7 +40,7 @@ Needs Node 18 or newer. A GitHub Actions workflow runs the same tests, a JavaScr
 
 ## Contact
 
-Visitors email us directly. Set the address in `contact.html` (it appears in two places). A contact form is planned for version 2.
+Visitors can use the contact form or email us directly. Set the address in `contact.html` (the link and the text). The form uses Web3Forms: put your access key in `js/contact.js`. The key only allows sending messages to your inbox, so it is safe to keep in the repository.
 
 ![Results](docs/results.png)
 
@@ -53,15 +56,10 @@ tests/                                      unit tests
 images/, docs/                              pictures and screenshots
 ```
 
-## Version 2.0.0 (planned for January 2027)
-
-- Footprint walking animation on the home page
-- New page background
-- Contact form
-
 ## Version 1.0.0 for Apple and Android (planned for March 2027)
 
 - Includes all features and updates in Version 2.0.0 - Web.
+- Device and User Authorization
 - User Sign Up and Log In for footprint monitering.
 - Regular notifications to keep footprint updated.
 - Limited AI agent usage for tailored recommendations.
