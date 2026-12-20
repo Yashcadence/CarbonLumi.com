@@ -153,3 +153,20 @@ test("advanced: renewable electricity lowers the home figure", function () {
 test("advanced: buying second-hand lowers the goods figure", function () {
   assert.equal(calc({ tv: "2", phone: "1", secondHand: "some" })["Goods & services"], 0.69);
 });
+
+test("questions: every answer the calculation reads is actually asked", function () {
+  const askedIds = [];
+  app.buildQuestions(uk).forEach(function (section) {
+    section.questions.forEach(function (question) { askedIds.push(question.id); });
+  });
+
+  const readByTheCalculation = [
+    "diet", "eatOutWeekly", "wastePercent", "local", "dairy",
+    "mode", "carKmWeekly", "carSize", "carOccupancy", "trainHours", "busHours", "flightsHome", "flightsAbroad", "flightClass",
+    "house", "bedrooms", "people", "adults", "heating", "insulation", "greenEnergy", "standby",
+    "tv", "largeAppliance", "phone", "gadget", "clothes", "pets", "health", "mobileContract", "hobbies", "secondHand"
+  ];
+  readByTheCalculation.forEach(function (id) {
+    assert.ok(askedIds.includes(id), 'no question has the id "' + id + '"');
+  });
+});
