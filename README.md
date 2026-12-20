@@ -3,6 +3,7 @@
 A website that estimates a person's yearly carbon footprint and compares it with their country, their continent and the world.
 
 Live demo: https://github.com/Yashcadence/CarbonLumi.com
+Live Website: https://carbonlumi-com.yashwanthc2k10.workers.dev/
 
 ![Home page](docs/home.png)
 
